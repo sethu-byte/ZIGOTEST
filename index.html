@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZIGO</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(135deg, #faf5f9 0%, #f0e8f0 50%, #faf5f9 100%);
+        background-size: 200% 200%;
+        animation: gradientShift 15s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        background: white;
+        padding: 0.5rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .header-logo {
+        color: #8f2157;
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex: 1;
+        justify-content: flex-end;
+      }
+
+      .header-nav a {
+        color: #333;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .header-nav a:hover {
+        color: #8f2157;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn-download {
+        background: linear-gradient(135deg, #8f2157 0%, #b8315f 100%);
+        color: white;
+        padding: 0.75rem 1.8rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .btn-download svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: none;
+      }
+
+      .btn-download .btn-text {
+        display: inline;
+      }
+
+      .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.4);
+      }
+
+      .btn-phone {
+        background: linear-gradient(135deg, #6a1842 0%, #8f2157 100%);
+        color: white;
+        padding: 0.75rem 1.8rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .btn-phone:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.4);
+      }
+
+      .btn-phone svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .btn-phone .phone-text {
+        display: inline;
+      }
+
+      @media (max-width: 968px) {
+        header {
+          padding: 0.5rem 1rem;
+          z-index: 1000;
+        }
+
+        .header-container {
+          gap: 0.5rem;
+        }
+
+        .header-logo {
+          font-size: 1.8rem;
+        }
+
+        .header-nav {
+          display: none;
+        }
+
+        .header-actions {
+          flex-wrap: nowrap;
+          gap: 0.5rem;
+        }
+
+        .btn-download {
+          padding: 0.75rem;
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          justify-content: center;
+          align-items: center;
+          min-width: 45px;
+          display: flex;
+        }
+
+        .btn-download .btn-text {
+          display: none;
+        }
+
+        .btn-download svg {
+          display: block !important;
+          width: 20px;
+          height: 20px;
+          margin: 0;
+        }
+
+        .btn-phone {
+          padding: 0.75rem;
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          justify-content: center;
+          font-size: 0;
+        }
+
+        .btn-phone .phone-text {
+          display: none;
+        }
+
+        .btn-phone svg {
+          width: 20px;
+          height: 20px;
+          margin: 0;
+        }
+      }
+
+      main {
+        flex: 1;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      /* Hero Carousel Section - Poseify Style */
+      .hero-carousel {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        margin-bottom: 0;
+      }
+
+      .carousel-container {
+        position: relative;
+        width: 100%;
+        height: 90vh;
+        min-height: 600px;
+        overflow: hidden;
+      }
+
+      .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        pointer-events: none;
+        transform: scale(1.1);
+      }
+
+      .carousel-slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(143, 33, 87, 0.7) 0%, rgba(106, 24, 66, 0.6) 100%);
+        z-index: 1;
+      }
+
+      .carousel-slide:nth-child(1) {
+        background: linear-gradient(135deg, rgba(143, 33, 87, 0.3) 0%, rgba(184, 49, 95, 0.3) 100%);
+      }
+
+      .carousel-slide:nth-child(2) {
+        background: linear-gradient(135deg, rgba(143, 33, 87, 0.3) 0%, rgba(106, 24, 66, 0.3) 100%);
+      }
+
+      .carousel-slide:nth-child(3) {
+        background: linear-gradient(135deg, rgba(184, 49, 95, 0.3) 0%, rgba(143, 33, 87, 0.3) 100%);
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: scale(1);
+      }
+
+      .carousel-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+        height: 100%;
+      }
+
+      .content-left {
+        flex: 1;
+        max-width: 600px;
+        color: white;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .slide-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .slide-title {
+        font-size: 3.5rem;
+        color: white;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .slide-description {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slide-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .slide-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        font-family: inherit;
+        border: none;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+
+      .slide-btn.primary {
+        background: white;
+        color: #8f2157;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .slide-btn.primary:hover {
+        background: #8f2157;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(143, 33, 87, 0.4);
+      }
+
+      .slide-btn.secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .slide-btn.secondary:hover {
+        background: white;
+        color: #8f2157;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
+      }
+
+      .content-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .content-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+
+      .content-right img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        transition: transform 0.6s ease;
+        animation: fadeInRight 1s ease-out;
+      }
+
+      .carousel-slide.active .content-right img {
+        transform: scale(1.05);
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Navigation Arrows - Poseify Style */
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        transition: all 0.4s ease;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .carousel-nav:hover {
+        background: rgba(255, 255, 255, 0.95);
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        border-color: white;
+      }
+
+      .carousel-nav:hover svg {
+        color: #8f2157;
+      }
+
+      .carousel-nav.prev {
+        left: 3rem;
+      }
+
+      .carousel-nav.next {
+        right: 3rem;
+      }
+
+      .carousel-nav svg {
+        width: 28px;
+        height: 28px;
+        color: white;
+        transition: color 0.4s ease;
+      }
+
+
+      /* Enhanced Indicators - Poseify Style */
+      .carousel-indicators {
+        position: absolute;
+        bottom: 3rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        z-index: 100;
+        pointer-events: auto;
+      }
+
+      .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.4s ease;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .indicator.active {
+        background: white;
+        width: 40px;
+        border-radius: 6px;
+        border-color: white;
+      }
+
+      .indicator:hover {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.2);
+      }
+
+      /* About Us Section */
+      .about-section {
+        margin: 0;
+        padding: 4rem 0;
+        background: linear-gradient(135deg, #f5e6ed 0%, #e8d4e5 50%, #faf5f9 100%);
+        border-radius: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('onboarding-bg-001.jpg') center/cover;
+        opacity: 0.15;
+        z-index: 0;
+      }
+
+      .about-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .about-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .about-title {
+        font-size: 2.5rem;
+        color: #8f2157;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: none;
+      }
+
+      .about-subtitle {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        margin-bottom: 4rem;
+      }
+
+      .about-text {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-text:last-child {
+        margin-bottom: 0;
+      }
+
+      .about-features {
+        margin: 2.5rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .about-feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 1.25rem;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 12px;
+        border-left: 4px solid #8f2157;
+        transition: all 0.3s ease;
+      }
+
+      .about-feature-item:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.15);
+      }
+
+      .about-feature-icon {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        background: linear-gradient(135deg, #8f2157 0%, #b8315f 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .about-feature-icon svg {
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+
+      .about-feature-content h4 {
+        font-size: 1.2rem;
+        color: #8f2157;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .about-feature-content p {
+        font-size: 1rem;
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .about-image {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        border: 4px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        border: 2px solid transparent;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #8f2157, #b8315f, #6a1842, #8f2157);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border-color: #8f2157;
+      }
+
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      .feature-card:nth-child(1) .feature-icon {
+        background: linear-gradient(135deg, #8f2157 0%, #b8315f 100%);
+      }
+
+      .feature-card:nth-child(2) .feature-icon {
+        background: linear-gradient(135deg, #b8315f 0%, #8f2157 100%);
+      }
+
+      .feature-card:nth-child(3) .feature-icon {
+        background: linear-gradient(135deg, #6a1842 0%, #8f2157 100%);
+      }
+
+      .feature-card:nth-child(4) .feature-icon {
+        background: linear-gradient(135deg, #8f2157 0%, #6a1842 100%);
+      }
+
+      .feature-card:nth-child(5) .feature-icon {
+        background: linear-gradient(135deg, #b8315f 0%, #6a1842 100%);
+      }
+
+      .feature-card:nth-child(6) .feature-icon {
+        background: linear-gradient(135deg, #6a1842 0%, #b8315f 100%);
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .feature-icon svg {
+        width: 35px;
+        height: 35px;
+        color: white;
+      }
+
+      .feature-card h3 {
+        font-size: 1.3rem;
+        color: #8f2157;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .feature-card p {
+        color: #666;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      /* Support Section with Colorful Background */
+      .support-section {
+        margin-bottom: 0;
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #f5e6ed 0%, #e8d4e5 100%);
+        border-radius: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .support-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('onboarding-bg-003.jpg') center/cover;
+        opacity: 0.2;
+        z-index: 0;
+      }
+
+      .support-section > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        color: #8f2157;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      .section-subtitle {
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      .support-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 3rem;
+        font-weight: 700;
+      }
+
+      .support-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .support-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        border: 2px solid transparent;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      }
+
+      .support-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border-color: #8f2157;
+      }
+
+      .support-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .support-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .support-icon.email {
+        background: #e6f2ff;
+      }
+
+      .support-icon.phone {
+        background: #e6ffe6;
+      }
+
+      .support-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .support-icon.email svg {
+        color: #4a9eff;
+      }
+
+      .support-icon.phone svg {
+        color: #4caf50;
+      }
+
+      .support-content {
+        flex: 1;
+      }
+
+      .support-content h3 {
+        font-size: 1.4rem;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      .support-content .contact-info {
+        color: #8f2157;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .support-content p {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+
+      .contact-btn {
+        background: #8f2157;
+        color: white;
+        padding: 0.85rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-block;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .contact-btn:hover {
+        background: #7a1d4b;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(143, 33, 87, 0.3);
+      }
+
+      footer {
+        margin-top: auto;
+      }
+
+      .contact-section {
+        background: linear-gradient(135deg, #6a1842 0%, #8f2157 100%);
+        padding: 4rem 2rem;
+        margin: 0;
+        color: white;
+      }
+
+      .contact-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 2rem;
+      }
+
+      .contact-label {
+        color: #ffd7e5;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+      }
+
+      .contact-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .contact-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        line-height: 1.6;
+      }
+
+      .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .contact-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+      }
+
+      .contact-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+      }
+
+      .contact-icon svg {
+        width: 28px;
+        height: 28px;
+        color: #ffd7e5;
+      }
+
+      .contact-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: white;
+      }
+
+      .contact-card .role {
+        color: #ffd7e5;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .contact-card p {
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .contact-card a {
+        color: #ffd7e5;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .contact-card a:hover {
+        color: white;
+      }
+
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .footer-social a {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s;
+      }
+
+      .footer-social a:hover {
+        background: rgba(255, 255, 255, 0.3);
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      .download-section {
+        background: linear-gradient(135deg, #f5e6ed 0%, #e8d4e5 100%);
+        padding: 4rem 2rem;
+        margin: 0;
+        text-align: center;
+        color: #8f2157;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0;
+      }
+
+      .download-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('onboarding-bg-004.jpg') center/cover;
+        opacity: 0.15;
+        z-index: 0;
+      }
+
+      .download-section > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .download-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .download-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #8f2157;
+      }
+
+      .download-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+        color: #666;
+      }
+
+      .app-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .app-button {
+        display: inline-block;
+        transition: transform 0.3s;
+      }
+
+      .app-button:hover {
+        transform: translateY(-5px);
+      }
+
+      .app-button img {
+        height: 50px;
+        border-radius: 8px;
+      }
+
+      .footer-copyright {
+        background: #4a1030;
+        padding: 1.5rem 2rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      .footer-copyright a {
+        color: #ffd7e5;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+
+      .footer-copyright a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+
+      .scroll-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #8f2157 0%, #b8315f 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.4);
+        transition: all 0.3s;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .scroll-top.visible:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(143, 33, 87, 0.6);
+      }
+
+      .scroll-top svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      @media (max-width: 768px) {
+        .carousel-container {
+          height: 85vh;
+          min-height: 600px;
+        }
+
+        .carousel-content {
+          flex-direction: column;
+          gap: 2rem;
+          padding: 2rem 1rem;
+          text-align: center;
+          justify-content: center;
+        }
+
+        .content-left {
+          max-width: 100%;
+          order: 2;
+        }
+
+        .content-right {
+          order: 1;
+        }
+
+        .slide-label {
+          font-size: 0.75rem;
+          margin-bottom: 0.75rem;
+        }
+
+        .slide-title {
+          font-size: 2rem;
+          margin-bottom: 1rem;
+          line-height: 1.3;
+        }
+
+        .slide-description {
+          font-size: 0.95rem;
+          margin-bottom: 1.5rem;
+          line-height: 1.6;
+        }
+
+        .carousel-nav {
+          display: none;
+        }
+
+        .carousel-indicators {
+          display: none;
+        }
+
+        .content-right img {
+          max-width: 100%;
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .slide-buttons {
+          flex-direction: column;
+          gap: 0.75rem;
+          width: 100%;
+        }
+
+        .slide-btn {
+          width: 100%;
+          justify-content: center;
+          padding: 0.85rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .section-title {
+          font-size: 1.75rem;
+        }
+
+        .support-title {
+          font-size: 1.75rem;
+        }
+
+        .support-cards {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .contact-title {
+          font-size: 1.75rem;
+        }
+
+        .contact-cards {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .download-title {
+          font-size: 1.75rem;
+        }
+
+        .about-section {
+          margin: 0;
+          padding: 3rem 0;
+        }
+
+        .about-container {
+          padding: 0 1rem;
+        }
+
+        .about-title {
+          font-size: 1.75rem;
+          margin-bottom: 0.75rem;
+        }
+
+        .about-subtitle {
+          font-size: 0.95rem;
+          line-height: 1.6;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          margin-bottom: 3rem;
+        }
+
+        .about-text {
+          font-size: 1rem;
+          margin-bottom: 1rem;
+        }
+
+        .about-features {
+          margin: 2rem 0;
+          gap: 1.25rem;
+        }
+
+        .about-feature-item {
+          padding: 1rem;
+          gap: 1rem;
+        }
+
+        .about-feature-icon {
+          width: 45px;
+          height: 45px;
+          min-width: 45px;
+        }
+
+        .about-feature-icon svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        .about-feature-content h4 {
+          font-size: 1.1rem;
+        }
+
+        .about-feature-content p {
+          font-size: 0.95rem;
+        }
+
+        .about-image {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          margin-top: 3rem;
+        }
+
+        .feature-card {
+          padding: 1.5rem;
+        }
+
+        .support-section {
+          padding: 3rem 1rem;
+        }
+
+        .support-cards {
+          padding: 0;
+        }
+
+        .contact-section {
+          padding: 3rem 1rem;
+        }
+
+        .contact-container {
+          padding: 0;
+        }
+
+        .download-section {
+          padding: 3rem 1rem;
+        }
+
+        .download-container {
+          padding: 0;
+        }
+
+        .app-buttons {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: center;
+        }
+
+        .app-button img {
+          height: 45px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          padding: 0.5rem 0.75rem;
+        }
+
+        .header-logo {
+          font-size: 1.5rem;
+        }
+
+        .btn-download {
+          padding: 0.7rem;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .btn-download svg {
+          display: block !important;
+          width: 18px;
+          height: 18px;
+        }
+
+        .btn-phone {
+          padding: 0.7rem;
+          width: 40px;
+          height: 40px;
+        }
+
+        .btn-phone svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        .carousel-container {
+          height: 80vh;
+          min-height: 550px;
+        }
+
+        .carousel-content {
+          padding: 1.5rem 0.75rem;
+        }
+
+        .slide-title {
+          font-size: 1.75rem;
+        }
+
+        .slide-description {
+          font-size: 0.9rem;
+        }
+
+        .slide-btn {
+          padding: 0.75rem 1.25rem;
+          font-size: 0.85rem;
+        }
+
+        .about-title {
+          font-size: 1.5rem;
+        }
+
+        .about-subtitle {
+          font-size: 0.9rem;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+
+        .support-title,
+        .contact-title,
+        .download-title {
+          font-size: 1.5rem;
+        }
+
+        .footer-social {
+          flex-wrap: wrap;
+          gap: 0.75rem;
+        }
+
+        .footer-social a {
+          width: 40px;
+          height: 40px;
+        }
+
+        .footer-copyright {
+          padding: 1rem;
+          font-size: 0.85rem;
+        }
+
+        .footer-copyright p {
+          font-size: 0.8rem;
+          line-height: 1.6;
+        }
+      }
+
+      /* 125% Zoom / High DPI Display Support */
+      @media screen and (-webkit-min-device-pixel-ratio: 1.25),
+             screen and (min-resolution: 120dpi),
+             screen and (min-resolution: 1.25dppx) {
+        html {
+          font-size: 16px;
+        }
+
+        body {
+          font-size: 0.9rem;
+        }
+
+        header {
+          padding: 0.45rem 1.8rem;
+        }
+
+        .header-logo {
+          font-size: 1.8rem;
+        }
+
+        .header-nav a {
+          font-size: 0.95rem;
+        }
+
+        .btn-download,
+        .btn-phone {
+          padding: 0.65rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .carousel-container {
+          height: 88vh;
+          min-height: 580px;
+        }
+
+        .carousel-content {
+          padding: 0 1.8rem;
+          gap: 3.5rem;
+        }
+
+        .slide-label {
+          font-size: 0.85rem;
+        }
+
+        .slide-title {
+          font-size: 3.15rem;
+        }
+
+        .content-right img{
+          max-width: 300px;
+        }
+        .slide-description {
+          font-size: 1.1rem;
+        }
+
+        .slide-btn {
+          padding: 0.95rem 2.3rem;
+          font-size: 0.95rem;
+        }
+
+        .carousel-nav {
+          width: 45px;
+          height: 45px;
+        }
+
+        .carousel-nav svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        .carousel-nav.prev {
+          left: 2.7rem;
+        }
+
+        .carousel-nav.next {
+          right: 2.7rem;
+        }
+
+        .indicator {
+          width: 11px;
+          height: 11px;
+        }
+
+        .indicator.active {
+          width: 36px;
+        }
+
+        .about-section {
+          padding: 3.6rem 0;
+        }
+
+        .about-title {
+          font-size: 2.25rem;
+        }
+
+        .about-subtitle {
+          font-size: 0.9rem;
+        }
+
+        .about-content {
+          gap: 3.6rem;
+        }
+
+        .about-text {
+          font-size: 0.9rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .about-features {
+          margin: 1rem 0;
+        }
+
+        .about-image-container {
+          text-align: center;
+        }
+
+        .about-image {
+          max-width: 300px;
+        }
+
+        .about-feature-item {
+          padding: 1rem;
+          gap: 1rem;
+        }
+
+        .about-feature-icon {
+          width: 47px;
+          height: 47px;
+          min-width: 47px;
+        }
+
+        .about-feature-icon svg {
+          width: 23px;
+          height: 23px;
+        }
+
+        .about-feature-content h4 {
+          font-size: 1.15rem;
+        }
+
+        .about-feature-content p {
+          font-size: 0.95rem;
+        }
+
+        .feature-card {
+          padding: 1.85rem;
+        }
+
+        .feature-icon {
+          width: 66px;
+          height: 66px;
+        }
+
+        .feature-icon svg {
+          width: 33px;
+          height: 33px;
+        }
+
+        .feature-card h3 {
+          font-size: 1.2rem;
+        }
+
+        .feature-card p {
+          font-size: 0.9rem;
+        }
+
+        .section-title,
+        .support-title,
+        .contact-title,
+        .download-title {
+          font-size: 2.25rem;
+        }
+
+        .section-subtitle,
+        .contact-subtitle,
+        .download-subtitle {
+          font-size: 1.05rem;
+        }
+
+        .support-section {
+          padding: 3.6rem 1.8rem;
+        }
+
+        .support-card {
+          padding: 2.3rem;
+        }
+
+        .support-icon {
+          width: 57px;
+          height: 57px;
+        }
+
+        .support-icon svg {
+          width: 26px;
+          height: 26px;
+        }
+
+        .support-content h3 {
+          font-size: 1.3rem;
+        }
+
+        .support-content .contact-info {
+          font-size: 1rem;
+        }
+
+        .support-content p {
+          font-size: 0.9rem;
+        }
+
+        .contact-btn {
+          padding: 0.8rem 1.9rem;
+          font-size: 0.9rem;
+        }
+
+        .contact-section {
+          padding: 3.6rem 1.8rem;
+        }
+
+        .contact-label {
+          font-size: 0.8rem;
+        }
+
+        .contact-title {
+          font-size: 2.7rem;
+        }
+
+        .contact-subtitle {
+          font-size: 1.05rem;
+        }
+
+        .contact-card {
+          padding: 1.85rem;
+        }
+
+        .contact-icon {
+          width: 57px;
+          height: 57px;
+        }
+
+        .contact-icon svg {
+          width: 26px;
+          height: 26px;
+        }
+
+        .contact-card h3 {
+          font-size: 1.2rem;
+        }
+
+        .contact-card .role {
+          font-size: 0.9rem;
+        }
+
+        .contact-card p {
+          font-size: 0.9rem;
+        }
+
+        .footer-social a {
+          width: 43px;
+          height: 43px;
+        }
+
+        .download-section {
+          padding: 3.6rem 1.8rem;
+        }
+
+        .download-title {
+          font-size: 2.25rem;
+        }
+
+        .download-subtitle {
+          font-size: 1.05rem;
+        }
+
+        .app-button img {
+          height: 47px;
+        }
+
+        .scroll-top {
+          width: 47px;
+          height: 47px;
+          bottom: 1.8rem;
+          right: 1.8rem;
+        }
+
+        .scroll-top svg {
+          width: 23px;
+          height: 23px;
+        }
+
+        .footer-copyright {
+          padding: 1.4rem 1.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* 150% Zoom / High DPI Display Support */
+      @media screen and (-webkit-min-device-pixel-ratio: 1.5),
+             screen and (min-resolution: 144dpi),
+             screen and (min-resolution: 1.5dppx) {
+        html {
+          font-size: 15px;
+        }
+
+        body {
+          font-size: 0.85rem;
+        }
+
+        header {
+          padding: 0.4rem 1.6rem;
+        }
+
+        .header-logo {
+          font-size: 1.5rem;
+        }
+
+        .header-nav a {
+          font-size: 0.9rem;
+        }
+
+        .btn-download,
+        .btn-phone {
+          padding: 0.65rem 1.5rem;
+          font-size: 0.85rem;
+        }
+
+        .carousel-container {
+          height: 86vh;
+          min-height: 560px;
+        }
+
+        .carousel-content {
+          padding: 0 1.6rem;
+          gap: 3rem;
+        }
+
+        .slide-label {
+          font-size: 0.8rem;
+        }
+
+        .slide-title {
+          font-size: 2.8rem;
+        }
+
+        .slide-description {
+          font-size: 1rem;
+        }
+
+        .slide-btn {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .carousel-nav {
+          width: 40px;
+          height: 40px;
+        }
+
+        .carousel-nav svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        .carousel-nav.prev {
+          left: 2.4rem;
+        }
+
+        .carousel-nav.next {
+          right: 2.4rem;
+        }
+
+        .indicator {
+          width: 10px;
+          height: 10px;
+        }
+
+        .indicator.active {
+          width: 32px;
+        }
+
+        .about-section {
+          padding: 3.2rem 0;
+        }
+
+        .about-title {
+          font-size: 2rem;
+        }
+
+        .about-subtitle {
+          font-size: 0.8rem;
+        }
+
+        .about-content {
+          gap: 3.2rem;
+        }
+
+        .about-text {
+          font-size: 0.8rem;   
+          margin-bottom: 0.8rem;     
+        }
+        .about-features{
+          margin: 1rem 0;
+        }
+
+        .about-image-container{
+          text-align: center;
+        }
+        .about-image{
+          max-width: 300px;
+        }
+        .about-feature-item {
+          padding: 1rem;
+          gap: 1rem;
+        }
+
+        .about-feature-icon {
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+        }
+
+        .about-feature-icon svg {
+          width: 22px;
+          height: 22px;
+        }
+
+        .about-feature-content h4 {
+          font-size: 1.1rem;
+        }
+
+        .about-feature-content p {
+          font-size: 0.9rem;
+        }
+
+        .feature-card {
+          padding: 1.7rem;
+        }
+
+        .feature-icon {
+          width: 62px;
+          height: 62px;
+        }
+
+        .feature-icon svg {
+          width: 31px;
+          height: 31px;
+        }
+
+        .feature-card h3 {
+          font-size: 1.15rem;
+        }
+
+        .feature-card p {
+          font-size: 0.85rem;
+        }
+
+        .section-title,
+        .support-title,
+        .contact-title,
+        .download-title {
+          font-size: 2rem;
+        }
+
+        .section-subtitle,
+        .contact-subtitle,
+        .download-subtitle {
+          font-size: 1rem;
+        }
+
+        .support-section {
+          padding: 3.2rem 1.6rem;
+        }
+
+        .support-card {
+          padding: 2rem;
+        }
+
+        .support-icon {
+          width: 54px;
+          height: 54px;
+        }
+
+        .support-icon svg {
+          width: 25px;
+          height: 25px;
+        }
+
+        .support-content h3 {
+          font-size: 1.25rem;
+        }
+
+        .support-content .contact-info {
+          font-size: 0.95rem;
+        }
+
+        .support-content p {
+          font-size: 0.85rem;
+        }
+
+        .contact-btn {
+          padding: 0.75rem 1.8rem;
+          font-size: 0.85rem;
+        }
+
+        .contact-section {
+          padding: 3.2rem 1.6rem;
+        }
+
+        .contact-label {
+          font-size: 0.75rem;
+        }
+
+        .contact-title {
+          font-size: 2.4rem;
+        }
+
+        .contact-subtitle {
+          font-size: 1rem;
+        }
+
+        .contact-card {
+          padding: 1.7rem;
+        }
+
+        .contact-icon {
+          width: 54px;
+          height: 54px;
+        }
+
+        .contact-icon svg {
+          width: 25px;
+          height: 25px;
+        }
+
+        .contact-card h3 {
+          font-size: 1.15rem;
+        }
+
+        .contact-card .role {
+          font-size: 0.85rem;
+        }
+
+        .contact-card p {
+          font-size: 0.85rem;
+        }
+
+        .footer-social a {
+          width: 40px;
+          height: 40px;
+        }
+
+        .download-section {
+          padding: 3.2rem 1.6rem;
+        }
+
+        .download-title {
+          font-size: 2rem;
+        }
+
+        .download-subtitle {
+          font-size: 1rem;
+        }
+
+        .app-button img {
+          height: 44px;
+        }
+
+        .scroll-top {
+          width: 44px;
+          height: 44px;
+          bottom: 1.6rem;
+          right: 1.6rem;
+        }
+
+        .scroll-top svg {
+          width: 22px;
+          height: 22px;
+        }
+
+        .footer-copyright {
+          padding: 1.3rem 1.6rem;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <a href="#" class="header-logo">ZIGO</a>
+        <nav class="header-nav">
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+         <div class="header-actions">
+           <a href="#download-app" class="btn-download">
+             <svg viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+               <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+             </svg>
+             <span class="btn-text">Download App</span>
+           </a>
+          <a href="tel:+255784123456" class="btn-phone">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"
+              />
+            </svg>
+            <span class="phone-text">+255 784123456</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Carousel Section -->
+      <section class="hero-carousel">
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active">
+            <div class="carousel-content">
+              <div class="content-left">
+                <span class="slide-label">Welcome</span>
+                <h2 class="slide-title">Smart Logistics Made Simple</h2>
+                <p class="slide-description">Connect with verified truckers instantly. Post your shipment requests and get matched with the perfect transporter in minutes. Experience seamless cargo transportation like never before.</p>
+                <div class="slide-buttons">
+                  <a href="#download-app" class="slide-btn primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Get Started Now
+                  </a>
+                  <a href="#about" class="slide-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    Learn More
+                  </a>
+                </div>
+              </div>
+              <div class="content-right">
+                <img src="onboarding-01.png" alt="Smart Logistics" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide">
+            <div class="carousel-content">
+              <div class="content-left">
+                <span class="slide-label">Discover</span>
+                <h2 class="slide-title">Explore Opportunities</h2>
+                <p class="slide-description">Discover available shipments and trucking opportunities instantly. Browse through verified listings, compare options, and find the perfect match for your logistics needs.</p>
+                <div class="slide-buttons">
+                  <a href="#download-app" class="slide-btn primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Explore Now
+                  </a>
+                  <a href="#contact" class="slide-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    Contact Support
+                  </a>
+                </div>
+              </div>
+              <div class="content-right">
+                <img src="onboarding-02.png" alt="Explore Opportunities" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide">
+            <div class="carousel-content">
+              <div class="content-left">
+                <span class="slide-label">Trusted</span>
+                <h2 class="slide-title">Secure & Trusted Platform</h2>
+                <p class="slide-description">Verified users, secure payments, and transparent transactions. Build trust with our comprehensive rating system and ensure safe, reliable cargo transportation for your business.</p>
+                <div class="slide-buttons">
+                  <a href="#download-app" class="slide-btn primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
+                    Join ZIGO
+                  </a>
+                  <a href="#about" class="slide-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Why Choose Us
+                  </a>
+                </div>
+              </div>
+              <div class="content-right">
+                <img src="onboarding-03.png" alt="Secure Platform" />
+              </div>
+            </div>
+          </div>
+          </div>
+
+        <!-- Navigation Arrows -->
+        <button class="carousel-nav prev" onclick="previousSlide()" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+          </svg>
+        </button>
+        <button class="carousel-nav next" onclick="nextSlide()" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+          </svg>
+        </button>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+          <span class="indicator active" onclick="goToSlide(0)"></span>
+          <span class="indicator" onclick="goToSlide(1)"></span>
+          <span class="indicator" onclick="goToSlide(2)"></span>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section class="about-section" id="about">
+        <div class="about-container">
+          <div class="about-header">
+            <h2 class="about-title">About ZIGO</h2>
+            <p class="about-subtitle">
+              Revolutionizing cargo logistics by connecting shippers and truckers seamlessly. 
+              We're building the future of freight transportation with innovative technology 
+              and a commitment to excellence.
+            </p>
+          </div>
+
+          <div class="about-content">
+            <div>
+              <p class="about-text">
+                ZIGO is a cutting-edge logistics platform designed to streamline the cargo 
+                transportation industry. Our mission is to bridge the gap between shippers 
+                who need reliable transportation and truckers looking for profitable opportunities.
+              </p>
+              <p class="about-text">
+                With our intuitive mobile application and web platform, we've created an 
+                ecosystem where businesses can post shipment requests instantly, and truckers 
+                can discover and accept opportunities that match their routes and capacity.
+              </p>
+              
+              <div class="about-features">
+                <div class="about-feature-item">
+                  <div class="about-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                  </div>
+                  <div class="about-feature-content">
+                    <h4>Post Shipment Requests</h4>
+                    <p>Shipment details go live instantly for trucks discovery.</p>
+                  </div>
+                </div>
+
+                <div class="about-feature-item">
+                  <div class="about-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                  </div>
+                  <div class="about-feature-content">
+                    <h4>Explore Opportunities</h4>
+                    <p>Easy to explore and find shipment opportunities.</p>
+                  </div>
+                </div>
+
+                <div class="about-feature-item">
+                  <div class="about-feature-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+                      <path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                  </div>
+                  <div class="about-feature-content">
+                    <h4>Connect Each Other</h4>
+                    <p>Chat with or call your customer.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="about-text">
+                We understand the challenges faced by both shippers and transporters in today's 
+                fast-paced logistics environment. That's why we've built ZIGO with features 
+                that prioritize transparency, efficiency, and mutual success.
+              </p>
+            </div>
+            <div class="about-image-container">
+              <img src="onboarding-bg-002.png" alt="ZIGO Platform" class="about-image" />
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <h3>Trusted Platform</h3>
+              <p>Verified users and secure transactions ensure safe and reliable cargo transportation for everyone.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <h3>24/7 Support</h3>
+              <p>Our dedicated support team is always ready to help you with any questions or issues.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Get In Touch Section -->
+      <div class="contact-section" id="contact">
+        <div class="contact-container">
+          <div class="contact-label">GET IN TOUCH</div>
+          <h2 class="contact-title">Let's Start a Conversation</h2>
+          <p class="contact-subtitle">
+            Whether you need technical support, want some guidance, or have
+            questions about our services — we'll help you get the help you need.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                  />
+                </svg>
+              </div>
+              <h3>Email Us</h3>
+              <a href="mailto:email@domain.com"
+                >info@zigoapp.com <span>→</span></a
+              >
+              <p>We usually respond within 24 hours</p>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"
+                  />
+                </svg>
+              </div>
+              <h3>Contact Us</h3>
+              <a href="tel:+255784123456">+255 784 123 456 <span>→</span></a>
+              <p>Available 24/7 for urgent matters</p>
+            </div>
+          </div>
+
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M22.46 6c-.85.38-1.78.64-2.75.76 1-.6 1.76-1.55 2.12-2.68-.93.55-1.96.96-3.06 1.18-.88-.94-2.13-1.52-3.52-1.52-2.67 0-4.83 2.16-4.83 4.83 0 .38.04.75.13 1.1-4.02-.2-7.58-2.13-9.97-5.06-.42.72-.66 1.55-.66 2.44 0 1.68.85 3.16 2.15 4.03-.79-.03-1.54-.24-2.19-.61v.06c0 2.34 1.67 4.29 3.88 4.74-.41.11-.83.17-1.27.17-.31 0-.61-.03-.91-.08.62 1.93 2.4 3.33 4.52 3.37-1.66 1.3-3.75 2.07-6.02 2.07-.39 0-.78-.02-1.17-.07 2.18 1.4 4.77 2.21 7.55 2.21 9.06 0 14-7.5 14-14 0-.21 0-.42-.02-.63.96-.7 1.8-1.56 2.46-2.55z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+       <!-- Download App Section -->
+       <div class="download-section" id="download-app">
+        <div class="download-container">
+          <h2 class="download-title">Download The App</h2>
+          <p class="download-subtitle">Available on iOS and Android</p>
+          <div class="app-buttons">
+            <a href="#" class="app-button">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/320px-Download_on_the_App_Store_Badge.svg.png"
+                alt="Download on App Store"
+              />
+            </a>
+            <a href="#" class="app-button">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/320px-Google_Play_Store_badge_EN.svg.png"
+                alt="Get it on Google Play"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Section -->
+      <div class="footer-copyright">
+        <p>&copy; 2025 ZIGO. All rights reserved. | <a href="terms.html">Terms & Conditions</a> | <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div
+      class="scroll-top"
+      onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+      </svg>
+    </div>
+
+
+    <script>
+      // Scroll to top on page load/refresh
+      window.onbeforeunload = function () {
+        window.scrollTo(0, 0);
+      }
+
+      // Ensure page starts at top
+      if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+      }
+
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          window.scrollTo(0, 0);
+        }, 0);
+      });
+
+      // Enhanced Carousel functionality
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.carousel-slide');
+      const indicators = document.querySelectorAll('.indicator');
+      const totalSlides = slides.length;
+      let autoScrollInterval;
+
+      function showSlide(index) {
+        // Remove active class from all slides and indicators
+        slides.forEach(slide => slide.classList.remove('active'));
+        indicators.forEach(indicator => indicator.classList.remove('active'));
+
+        // Add active class to current slide and indicator
+        slides[index].classList.add('active');
+        indicators[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      function nextSlide() {
+        let next = (currentSlide + 1) % totalSlides;
+        showSlide(next);
+        resetAutoScroll();
+      }
+
+      function previousSlide() {
+        let prev = (currentSlide - 1 + totalSlides) % totalSlides;
+        showSlide(prev);
+        resetAutoScroll();
+      }
+
+      function goToSlide(index) {
+        showSlide(index);
+        resetAutoScroll();
+      }
+
+      function resetProgress() {
+        // Progress bar removed - auto-scroll only
+      }
+
+      function startAutoScroll() {
+        autoScrollInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+      }
+
+      function resetAutoScroll() {
+        clearInterval(autoScrollInterval);
+        startAutoScroll();
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+          previousSlide();
+        } else if (e.key === 'ArrowRight') {
+          nextSlide();
+        }
+      });
+
+      // Touch/swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const carouselContainer = document.querySelector('.carousel-container');
+
+      if (carouselContainer) {
+        carouselContainer.addEventListener('touchstart', function(e) {
+          touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carouselContainer.addEventListener('touchend', function(e) {
+          touchEndX = e.changedTouches[0].screenX;
+          handleSwipe();
+        });
+      }
+
+      function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+          if (diff > 0) {
+            nextSlide();
+          } else {
+            previousSlide();
+          }
+        }
+      }
+
+      // Initialize carousel
+      document.addEventListener('DOMContentLoaded', function() {
+        startAutoScroll();
+      });
+
+      // Show/hide scroll to top button based on scroll position
+      const scrollTopButton = document.querySelector('.scroll-top');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          scrollTopButton.classList.add('visible');
+        } else {
+          scrollTopButton.classList.remove('visible');
+        }
+      });
+
+    </script>
+  </body>
+</html>

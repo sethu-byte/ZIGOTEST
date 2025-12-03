@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms and Conditions - ZIGO</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #fafafa;
+      }
+
+      header {
+        background: white;
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .header-logo {
+        color: #8f2157;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex: 1;
+        justify-content: flex-end;
+      }
+
+      .header-nav a {
+        color: #333;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .header-nav a:hover {
+        color: #8f2157;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn-download {
+        background: linear-gradient(135deg, #8f2157 0%, #b8315f 100%);
+        color: white;
+        padding: 0.75rem 1.8rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.4);
+      }
+
+      .btn-phone {
+        background: linear-gradient(135deg, #6a1842 0%, #8f2157 100%);
+        color: white;
+        padding: 0.75rem 1.8rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-phone:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(143, 33, 87, 0.4);
+      }
+
+      .btn-phone svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      @media (max-width: 968px) {
+        .header-nav {
+          display: none;
+        }
+
+        .header-actions {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .btn-download,
+        .btn-phone {
+          padding: 0.6rem 1.2rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      main {
+        flex: 1;
+        padding: 4rem 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
+        background: white;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .page-header {
+        padding: 2rem 2.5rem 1.5rem;
+        border-bottom: 2px solid #8f2157;
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .page-header h1 {
+        color: #8f2157;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .back-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #8f2157;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        background: #f8f9fa;
+      }
+
+      .back-home:hover {
+        background: #e9ecef;
+        transform: translateX(-3px);
+      }
+
+      .back-home svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .page-body {
+        padding: 0 2.5rem 2rem;
+      }
+
+      .page-date {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+      }
+
+      .page-intro {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #8f2157;
+        margin-bottom: 2rem;
+      }
+
+      .page-intro p {
+        color: #555;
+        line-height: 1.7;
+        margin: 0;
+      }
+
+      .page-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .page-section:last-child {
+        border-bottom: none;
+      }
+
+      .page-section h2 {
+        color: #8f2157;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .page-section h3 {
+        color: #333;
+        font-size: 1.1rem;
+        margin-top: 1.2rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+
+      .page-section p {
+        color: #555;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+
+      .page-section ul {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .page-section li {
+        color: #555;
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+      }
+
+      .page-contact-box {
+        background: linear-gradient(135deg, #8f2157 0%, #6a1842 100%);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+      }
+
+      .page-contact-box p {
+        color: white;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-contact-box strong {
+        color: white;
+      }
+
+      .page-contact-box a {
+        color: #ffd7e5;
+        text-decoration: none;
+      }
+
+      .page-contact-box a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        margin-top: auto;
+      }
+
+      .footer-copyright {
+        background: #4a1030;
+        padding: 1.5rem 2rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      .footer-copyright a {
+        color: #ffd7e5;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+
+      .footer-copyright a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          margin: 1rem;
+          padding: 2rem 1.5rem;
+        }
+
+        .page-header {
+          padding: 1.5rem;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .page-header h1 {
+          font-size: 1.5rem;
+        }
+
+        .back-home {
+          font-size: 0.85rem;
+          padding: 0.4rem 0.8rem;
+        }
+
+        .page-body {
+          padding: 0 1.5rem 1.5rem;
+        }
+      }
+
+      /* 125% Zoom / High DPI Display Support */
+      @media screen and (-webkit-min-device-pixel-ratio: 1.25),
+             screen and (min-resolution: 120dpi),
+             screen and (min-resolution: 1.25dppx) {
+        html {
+          font-size: 16px;
+        }
+
+        body {
+          font-size: 0.9rem;
+        }
+
+        header {
+          padding: 0.45rem 1.8rem;
+        }
+
+        .header-logo {
+          font-size: 1.8rem;
+        }
+
+        .header-nav a {
+          font-size: 0.95rem;
+        }
+
+        .btn-download,
+        .btn-phone {
+          padding: 0.65rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .btn-phone svg {
+          width: 17px;
+          height: 17px;
+        }
+
+        main {
+          padding: 2.5rem 1.8rem;
+          margin-top: 1.5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .page-header {
+          padding: 1.5rem 2rem 1.2rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+          font-size: 1.7rem;
+        }
+
+        .back-home {
+          font-size: 0.85rem;
+          padding: 0.45rem 0.85rem;
+        }
+
+        .back-home svg {
+          width: 16px;
+          height: 16px;
+        }
+
+        .page-body {
+          padding: 0 2rem 1.5rem;
+        }
+
+        .page-date {
+          font-size: 0.8rem;
+          margin-bottom: 1.2rem;
+        }
+
+        .page-intro {
+          padding: 1.2rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .page-intro p {
+          font-size: 0.9rem;
+          line-height: 1.5;
+        }
+
+        .page-section {
+          margin-bottom: 1.5rem;
+          padding-bottom: 1.5rem;
+        }
+
+        .page-section h2 {
+          font-size: 1.2rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .page-section h3 {
+          font-size: 0.95rem;
+          margin-top: 1rem;
+          margin-bottom: 0.6rem;
+        }
+
+        .page-section p {
+          font-size: 0.9rem;
+          line-height: 1.5;
+          margin-bottom: 0.8rem;
+        }
+
+        .page-section li {
+          font-size: 0.9rem;
+          line-height: 1.5;
+          margin-bottom: 0.6rem;
+        }
+
+        .page-contact-box {
+          padding: 1.2rem;
+        }
+
+        .page-contact-box p {
+          font-size: 0.9rem;
+          margin-bottom: 0.4rem;
+        }
+
+        .footer-copyright {
+          padding: 1.4rem 1.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* 150% Zoom / High DPI Display Support */
+      @media screen and (-webkit-min-device-pixel-ratio: 1.5),
+             screen and (min-resolution: 144dpi),
+             screen and (min-resolution: 1.5dppx) {
+        html {
+          font-size: 15px;
+        }
+
+        body {
+          font-size: 0.85rem;
+        }
+
+        header {
+          padding: 0.4rem 1.6rem;
+        }
+
+        .header-logo {
+          font-size: 1.5rem;
+        }
+
+        .header-nav a {
+          font-size: 0.9rem;
+        }
+
+        .btn-download,
+        .btn-phone {
+          padding: 0.65rem 1.5rem;
+          font-size: 0.85rem;
+        }
+
+        .btn-phone svg {
+          width: 16px;
+          height: 16px;
+        }
+
+        main {
+          padding: 2rem 1.6rem;
+          margin-top: 1.2rem;
+          margin-bottom: 1.2rem;
+        }
+
+        .page-header {
+          padding: 1.3rem 1.8rem 1rem;
+          margin-bottom: 1.2rem;
+        }
+
+        .page-header h1 {
+          font-size: 1.5rem;
+        }
+
+        .back-home {
+          font-size: 0.8rem;
+          padding: 0.4rem 0.75rem;
+        }
+
+        .back-home svg {
+          width: 15px;
+          height: 15px;
+        }
+
+        .page-body {
+          padding: 0 1.8rem 1.3rem;
+        }
+
+        .page-date {
+          font-size: 0.75rem;
+          margin-bottom: 1rem;
+        }
+
+        .page-intro {
+          padding: 1rem;
+          margin-bottom: 1.2rem;
+        }
+
+        .page-intro p {
+          font-size: 0.85rem;
+          line-height: 1.4;
+        }
+
+        .page-section {
+          margin-bottom: 1.2rem;
+          padding-bottom: 1.2rem;
+        }
+
+        .page-section h2 {
+          font-size: 1.1rem;
+          margin-bottom: 0.7rem;
+        }
+
+        .page-section h3 {
+          font-size: 0.9rem;
+          margin-top: 0.9rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .page-section p {
+          font-size: 0.85rem;
+          line-height: 1.4;
+          margin-bottom: 0.7rem;
+        }
+
+        .page-section li {
+          font-size: 0.85rem;
+          line-height: 1.4;
+          margin-bottom: 0.5rem;
+        }
+
+        .page-contact-box {
+          padding: 1rem;
+        }
+
+        .page-contact-box p {
+          font-size: 0.85rem;
+          margin-bottom: 0.35rem;
+        }
+
+        .footer-copyright {
+          padding: 1.3rem 1.6rem;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <a href="index.html" class="header-logo">ZIGO</a>
+        <nav class="header-nav">
+          <a href="index.html#contact">Contact</a>
+        </nav>
+         <div class="header-actions">
+           <a href="index.html#download-app" class="btn-download">Download App</a>
+          <a href="tel:+255784123456" class="btn-phone">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"
+              />
+            </svg>
+            +255 784123456
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <h1>Terms and Conditions</h1>
+        <a href="index.html" class="back-home">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          Back to Home
+        </a>
+      </div>
+      <div class="page-body">
+        <p class="page-date">Last updated: September 29, 2025</p>
+        
+        <div class="page-intro">
+          <p>Please read these terms and conditions carefully before using our platform. By using our services, you agree to be bound by these terms.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>1. Acceptance of Terms</h2>
+          <p>By accessing and using our cargo logistics platform, you accept and agree to be bound by the terms and provision of this agreement.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>2. Service Description</h2>
+          <p>Our platform provides cargo logistics services including but not limited to:</p>
+          <ul>
+            <li>Freight booking and management</li>
+            <li>Shipment tracking and monitoring</li>
+            <li>Warehouse and storage solutions</li>
+            <li>Documentation and customs clearance</li>
+            <li>Last-mile delivery services</li>
+          </ul>
+        </div>
+
+        <div class="page-section">
+          <h2>3. User Accounts</h2>
+          <h3>3.1 Account Creation</h3>
+          <p>To use certain features, you must create an account with accurate and complete information.</p>
+          <h3>3.2 Account Security</h3>
+          <p>You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account.</p>
+          <h3>3.3 Account Termination</h3>
+          <p>We reserve the right to suspend or terminate accounts that violate these terms or engage in prohibited activities.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>4. Service Terms</h2>
+          <h3>4.1 Booking and Payment</h3>
+          <ul>
+            <li>All bookings are subject to availability and confirmation</li>
+            <li>Payment must be made according to agreed terms</li>
+            <li>Cancellation policies apply as specified at booking</li>
+          </ul>
+          <h3>4.2 Cargo Requirements</h3>
+          <ul>
+            <li>Cargo must be properly packaged and labeled</li>
+            <li>Hazardous materials require special handling and documentation</li>
+            <li>Weight and dimension limits apply</li>
+            <li>Prohibited items will not be accepted</li>
+          </ul>
+        </div>
+
+        <div class="page-section">
+          <h2>5. Liability and Insurance</h2>
+          <h3>5.1 Service Limitations</h3>
+          <p>Our liability is limited to the terms specified in our service agreements and applicable law.</p>
+          <h3>5.2 Insurance Coverage</h3>
+          <p>Cargo insurance is available and recommended for valuable shipments.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>6. Prohibited Uses</h2>
+          <p>You may not use our services for:</p>
+          <ul>
+            <li>Illegal activities or prohibited goods</li>
+            <li>Fraudulent or deceptive practices</li>
+            <li>Violating intellectual property rights</li>
+            <li>Disrupting service operations</li>
+          </ul>
+        </div>
+
+        <div class="page-section">
+          <h2>7. Modification of Terms</h2>
+          <p>We reserve the right to modify these terms at any time. Continued use of our services constitutes acceptance of updated terms.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>8. Governing Law</h2>
+          <p>These terms are governed by the laws of [Your Jurisdiction] and disputes will be resolved in competent courts.</p>
+        </div>
+
+        <div class="page-section">
+          <h2>9. Contact Information</h2>
+          <p>For questions about these terms, contact us at:</p>
+          <div class="page-contact-box">
+            <p><strong>Email:</strong> <a href="mailto:legal@zigo.com">legal@zigo.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:+255784123456">+255 784 123 456</a></p>
+            <p><strong>Address:</strong> 123 Logistics Ave, Commerce City, ST 12345</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-copyright">
+        <p>&copy; 2025 ZIGO. All rights reserved. | <a href="terms.html">Terms & Conditions</a> | <a href="privacy.html">Privacy Policy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
